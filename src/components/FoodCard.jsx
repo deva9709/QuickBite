@@ -7,29 +7,29 @@ const FoodCard = ({ id, name, price, desc, img, rating, handleToast }) => {
   const dispatch = useDispatch();
 
   return (
-    <div className="font-bold w-[250px] bg-white p-5 flex flex-col rounded-lg gap-2">
+    <div className="font-bold w-[250px] bg-white p-5 flex flex-col rounded-xl gap-2 shadow-lg hover:shadow-2xl transition-all duration-300 group">
       <img
         src={img}
-        alt=""
-        className="w-auto h-[130px]  hover:scale-110 cursor-grab transition-all duration-500 ease-in-out "
+        alt={name}
+        className="w-auto h-[130px] rounded-lg group-hover:scale-105 cursor-pointer transition-transform duration-300 ease-in-out"
       />
-      <div className="text-sm flex justify-between">
-        <h2>{name}</h2>
-        <span className="text-green-500 ">₹{price}</span>
+      <div className="text-base flex justify-between items-center mt-2">
+        <h2 className="font-semibold text-green-900">{name}</h2>
+        <span className="text-green-600 bg-green-100 px-2 py-1 rounded-lg">₹{price}</span>
       </div>
-      <p className="text-sm font-normal">{desc.slice(0, 50)}...</p>
-      <div className="flex justify-between ">
-        <span className="flex justify-center items-center">
-          <AiFillStar className="mr-1 text-yellow-400" /> {rating}
+      <p className="text-sm font-normal text-gray-600">{desc.slice(0, 50)}...</p>
+      <div className="flex justify-between items-center mt-2">
+        <span className="flex items-center text-yellow-500">
+          <AiFillStar className="mr-1" /> {rating}
         </span>
         <button
           onClick={() => {
             dispatch(
-              addToCart({ id, name, price, rating, price, img, qty: 1 })
+              addToCart({ id, name, price, rating, img, qty: 1 })
             );
             handleToast(name);
           }}
-          className="p-1 text-white bg-green-500 hover:bg-green-600 rounded-lg text-sm"
+          className="p-2 text-white bg-gradient-to-r from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 rounded-xl text-sm shadow-md transition-all duration-300"
         >
           Add to cart
         </button>
